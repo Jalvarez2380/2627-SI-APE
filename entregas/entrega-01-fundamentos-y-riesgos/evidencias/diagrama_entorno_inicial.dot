@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=LR,bgcolor="white",pad=.15,nodesep=.27,ranksep=.42,fontname="DejaVu Sans",label="Modelo académico ficticio — entorno inicial y controles propuestos",labelloc=b,fontsize=13];
+node [shape=box,style="rounded,filled",fillcolor="#EAF3F2",color="#237B82",fontname="DejaVu Sans",fontsize=11,margin=".13,.08"]; edge [color="#74898F",arrowsize=.65,fontname="DejaVu Sans",fontsize=9];
+internet [label="Internet / clientes",fillcolor="#DCE9ED"]; firewall [label="Router + firewall básico
+ACT-10"]; cloud [label="Correo y nube
+ACT-11 / ACT-12"]; web [label="Portal web / pedidos
+ACT-05"]; lan [label="Switch / LAN
+ACT-10"]; wifi [label="Wi-Fi compartida
+ACT-08"]; server [label="Servidor aplicaciones
+ACT-02"]; db [label="BD clientes y stock
+ACT-03"]; backup [label="Respaldo conectado
+ACT-04"]; auth [label="Cuentas y roles
+ACT-06"]; ger [label="Gerencia (4)"]; sales [label="Ventas (15)"]; support [label="Soporte (3)"]; ops [label="Servidores (2)"]; mobile [label="Móviles ACT-09"]; proposal [label="Controles propuestos:
+MFA, segmentación, EDR
+respaldo externo aislado",style="rounded,dashed,filled",fillcolor="#FFF6E0",color="#B08035"];
+internet -> firewall; internet -> cloud; firewall -> web; firewall -> lan; lan -> wifi; lan -> server; lan -> ger; lan -> sales; lan -> support; lan -> ops; wifi -> mobile; web -> server; server -> db; server -> auth; db -> backup; proposal -> backup [style=dashed]; proposal -> auth [style=dashed]; proposal -> lan [style=dashed];
+
+}
